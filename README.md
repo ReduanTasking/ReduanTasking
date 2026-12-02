@@ -1,16 +1,20 @@
-## Hi there 👋
+<!DOCTYPE html>
+<html>
+<head><title>ReduanTasking</title></head>
+<body bgcolor="orange">
+<marquee behavior="scroll" direction="left">
+<h3>Assalamualaikum.Welcome to My New Portfolio</h3>
+</marquee>
+<table bgcolor="blue" border="1" cellspacing="0" cellpadding="5">
+          <thead><tr>  <th>Serial No.</th>  <th>Name</th>  <th>Grade</th></tr></thead>
+          <tbody>
+                      <tr>  <td>01</td>  <td>Habibul Islam</td>  <td>5.00</td></tr>
+                      <tr>  <td>02</td>  <td>Fahim Farhan</td>  <td>5.00</td></tr>
+                      <tr>  <td>03</td>  <td>Tazim</td>  <td>5.00</td></tr>
+                      <tr>  <td>04</td>  <td>Julfiqar</td>  <td>5.00</td></tr>
+          </tbody>
+ </table>
+ </body>
+ </html>         
 
-<!--
-**ReduanTasking/ReduanTasking** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
