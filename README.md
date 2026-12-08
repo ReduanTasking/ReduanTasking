@@ -1,274 +1,523 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reduan Tasking</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reduan Tasking</title>
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
 
-    body {
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      color: #ffffff;
-      /* Uses your uploaded image filename 8884.jpg */
-      background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('8884.jpg') no-repeat center center fixed;
-      background-size: cover;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+        body {
+            position: relative;
+            min-height: 100vh;
+            color: #1e293b;
+            line-height: 1.65;
+            background-color: #d8f3dc;
+        }
 
-    /* Right-to-left scrolling ticker */
-    .ticker {
-      background-color: rgba(17, 24, 39, 0.85);
-      color: #f9fafb;
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 12px 0;
-      font-weight: bold;
-      backdrop-filter: blur(5px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
+        /* Full-Page Background Image with Soft Light Overlay for Readability */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(248, 250, 252, 0.72), rgba(220, 252, 231, 0.78)),
+                url('8884.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+        }
 
-    .ticker-text {
-      display: inline-block;
-      padding-left: 100%;
-      animation: scroll-left 16s linear infinite;
-    }
+        /* Right-to-Left Marquee Banner (Light Paste Color) */
+        .marquee-container {
+            background-color: #c8f7dc; /* Light paste background */
+            color: #065f46;
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: 1px solid #99e2b4;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
 
-    .ticker:hover .ticker-text {
-      animation-play-state: paused;
-    }
+        .marquee-track {
+            display: inline-flex;
+            width: max-content;
+            animation: scroll-right-to-left 20s linear infinite;
+        }
 
-    @keyframes scroll-left {
-      0% {
-        transform: translateX(0%);
-      }
-      100% {
-        transform: translateX(-100%);
-      }
-    }
+        .marquee-container:hover .marquee-track {
+            animation-play-state: paused;
+        }
 
-    header, main, footer {
-      max-width: 900px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 24px 20px;
-    }
+        .marquee-text {
+            padding-right: 4rem;
+        }
 
-    header {
-      text-align: center;
-      margin-top: 20px;
-    }
+        @keyframes scroll-right-to-left {
+            0% {
+                transform: translateX(0%);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
 
-    header h1 {
-      font-size: 2.8rem;
-      margin-bottom: 6px;
-      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-    }
+        /* Navigation Bar */
+        header {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+        }
 
-    header p {
-      font-size: 1.1rem;
-      color: #e5e7eb;
-      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
-    }
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
 
-    main {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      padding-top: 20px;
-      flex-grow: 1;
-      align-items: start;
-    }
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #0f766e;
+            text-decoration: none;
+        }
 
-    section {
-      background: rgba(17, 24, 39, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 12px;
-      padding: 24px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
-    }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
 
-    /* Interactive About Me styling */
-    #about {
-      cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
 
-    #about:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.4);
-    }
+        .nav-links a:hover {
+            color: #0d9488;
+        }
 
-    .about-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-    }
+        /* Hero Section */
+        .hero {
+            max-width: 1100px;
+            margin: auto;
+            padding: 4.5rem 2rem 3rem;
+            display: flex;
+            justify-content: center;
+        }
 
-    .about-header h2 {
-      border-bottom: none;
-      padding-bottom: 0;
-      margin-bottom: 0;
-    }
+        .hero-card {
+            background: rgba(255, 255, 255, 0.76);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 3rem 2.5rem;
+            max-width: 780px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+        }
 
-    .toggle-hint {
-      font-size: 0.85rem;
-      color: #93c5fd;
-      font-weight: normal;
-    }
+        .hero-badge {
+            display: inline-block;
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 0.4rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
 
-    #about-content {
-      display: none;
-      margin-top: 10px;
-      color: #f3f4f6;
-      animation: fadeIn 0.3s ease-in-out;
-    }
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 0.6rem;
+        }
 
-    #about-content.open {
-      display: block;
-    }
+        .hero h1 span {
+            color: #0d9488;
+        }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+        .hero-subtitle {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 1rem;
+        }
 
-    section h2 {
-      font-size: 1.4rem;
-      margin-bottom: 14px;
-      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
-      padding-bottom: 8px;
-    }
+        .hero p {
+            max-width: 620px;
+            margin: 0 auto 2rem;
+            color: #334155;
+            font-size: 1rem;
+        }
 
-    ul, ol {
-      padding-left: 20px;
-    }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
 
-    li {
-      margin-bottom: 8px;
-    }
+        .btn {
+            display: inline-block;
+            background-color: #0d9488;
+            color: #ffffff;
+            padding: 0.8rem 1.8rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
 
-    .hierarchy-list {
-      margin-top: 8px;
-      padding-left: 18px;
-      list-style-type: disc;
-      font-size: 0.95rem;
-    }
+        .btn:hover {
+            background-color: #0f766e;
+            transform: translateY(-2px);
+        }
 
-    .hierarchy-list a {
-      color: #93c5fd;
-      text-decoration: none;
-    }
+        .btn-outline {
+            background-color: rgba(255, 255, 255, 0.85);
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+        }
 
-    .hierarchy-list a:hover {
-      text-decoration: underline;
-      color: #bfdbfe;
-    }
+        .btn-outline:hover {
+            background-color: #ffffff;
+        }
 
-    footer {
-      text-align: center;
-      font-size: 0.9rem;
-      color: #d1d5db;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-      margin-top: auto;
-    }
-  </style>
+        /* Section Common Styles */
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: #0f172a;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #334155;
+            margin-bottom: 2.2rem;
+            font-weight: 500;
+        }
+
+        /* About Me Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .glass-card h3 {
+            font-size: 1.25rem;
+            color: #0f172a;
+            margin-bottom: 1rem;
+        }
+
+        .intro-text {
+            color: #1e293b;
+            font-size: 1rem;
+        }
+
+        .info-list {
+            list-style: none;
+            display: grid;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-list li {
+            background: rgba(241, 245, 249, 0.85);
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            color: #1e293b;
+            font-size: 0.95rem;
+        }
+
+        .info-list strong {
+            color: #0f766e;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .skill-tag {
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 0.45rem 0.95rem;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-banner {
+            height: 130px;
+            background: linear-gradient(135deg, rgba(153, 246, 228, 0.9), rgba(94, 234, 212, 0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #065f46;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .project-content p {
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.25rem;
+            margin-top: 1.25rem;
+        }
+
+        .contact-item {
+            background: rgba(241, 245, 249, 0.9);
+            padding: 0.75rem 1.35rem;
+            border-radius: 10px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.75rem;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(8px);
+            color: #e2e8f0;
+            font-size: 0.9rem;
+            margin-top: 2.5rem;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="ticker" aria-label="Welcome announcement">
-    <span class="ticker-text">Assalamualaikum everyone. Welcome to my new portfolio.</span>
-  </div>
 
-  <header>
-    <h1>Reduan Tasking</h1>
-    <p>Student / Math &amp; IT Enthusiast</p>
-  </header>
+    <!-- Right-to-Left Marquee Banner -->
+    <div class="marquee-container">
+        <div class="marquee-track">
+            <span class="marquee-text">Assalamualaikum everyone. Welcome to my new portfolio.</span>
+            <span class="marquee-text">Assalamualaikum everyone. Welcome to my new portfolio.</span>
+            <span class="marquee-text">Assalamualaikum everyone. Welcome to my new portfolio.</span>
+        </div>
+    </div>
 
-  <main>
-    <section id="about" role="button" tabindex="0" aria-expanded="false">
-      <div class="about-header">
-        <h2>About Me</h2>
-        <span class="toggle-hint" id="about-hint">Click to view</span>
-      </div>
-      <div id="about-content">
-        <p>
-          My name is Reduan Ahammed,<br>
-          studied at Rajshahi Cantonment Public School &amp; College.<br>
-          I'm at eleven standard, section: Kadam, roll:034<br>
-          I'm from Lalpur, Natore.<br>
-          I'm very addicted at math &amp; IT and I want to something for the nation.
-        </p>
-      </div>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <a href="#" class="logo">Reduan Tasking</a>
+            <ul class="nav-links">
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-card">
+            <span class="hero-badge">Math &bull; IT &bull; Future Builder</span>
+            <h1>Hi, I'm <span>Reduan Tasking</span></h1>
+            <div class="hero-subtitle">Reduan Ahammed &mdash; Student, Math &amp; IT Enthusiast</div>
+            <p>
+                Passionate about mathematics, information technology, and creating meaningful solutions to do something better for my country.
+            </p>
+            <div class="btn-group">
+                <a href="#about" class="btn">About Me</a>
+                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Me Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        <p class="section-subtitle">My introduction, academic details, and vision.</p>
+
+        <div class="about-grid">
+            <!-- Introduction Card -->
+            <div class="glass-card">
+                <h3>Introduction</h3>
+                <p class="intro-text">
+                    I'm Reduan Ahammed,<br>
+                    studied at Rajshahi Cantonment Public School &amp; College.<br>
+                    Standard: Eleven Section: kadam Roll:034<br>
+                    I'm from Lalpur, Natore.<br>
+                    I'm addicted in math and IT and I have a great fascination to do something better for my country
+                </p>
+            </div>
+
+            <!-- Academic Profile & Interests Card -->
+            <div class="glass-card">
+                <h3>Profile &amp; Passions</h3>
+                <ul class="info-list">
+                    <li><strong>Name:</strong> Reduan Ahammed (Reduan Tasking)</li>
+                    <li><strong>Institution:</strong> Rajshahi Cantonment Public School &amp; College</li>
+                    <li><strong>Class / Section / Roll:</strong> Standard: Eleven &bull; Section: kadam &bull; Roll: 034</li>
+                    <li><strong>Hometown:</strong> Lalpur, Natore</li>
+                    <li><strong>Goal:</strong> Doing something better for my country through Math &amp; IT</li>
+                </ul>
+                <div class="skills-container">
+                    <span class="skill-tag">Mathematics</span>
+                    <span class="skill-tag">Information Technology (IT)</span>
+                    <span class="skill-tag">Problem Solving</span>
+                    <span class="skill-tag">Web &amp; Tech</span>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <section id="skills">
-      <h2>Skills</h2>
-      <ul>
-        <li>Engineering drawing</li>
-        <li>Equation solving</li>
-        <li>Making things with electrical equipments</li>
-        <li>Programming</li>
-      </ul>
-    </section>
-
+    <!-- Projects Section -->
     <section id="projects">
-      <h2>Projects</h2>
-      <ol>
-        <li>
-          <strong>Introduction of world in order</strong>
-          <ul class="hierarchy-list">
-            <li><strong>Earth:</strong> <a href="https://science.nasa.gov/earth/" target="_blank" rel="noopener noreferrer">NASA Earth Science</a></li>
-            <li><strong>Continent (Asia):</strong> <a href="https://en.wikipedia.org/wiki/Asia" target="_blank" rel="noopener noreferrer">Wikipedia - Asia</a></li>
-            <li><strong>Subcontinent (Indian Subcontinent):</strong> <a href="https://en.wikipedia.org/wiki/Indian_subcontinent" target="_blank" rel="noopener noreferrer">Wikipedia - Indian Subcontinent</a></li>
-            <li><strong>Country (Bangladesh):</strong> <a href="https://bangladesh.gov.bd/" target="_blank" rel="noopener noreferrer">Bangladesh National Portal</a></li>
-            <li><strong>Division (Rajshahi):</strong> <a href="http://www.rajshahidiv.gov.bd/" target="_blank" rel="noopener noreferrer">Rajshahi Division Portal</a></li>
-            <li><strong>District (Natore):</strong> <a href="http://www.natore.gov.bd/" target="_blank" rel="noopener noreferrer">Natore District Portal</a></li>
-            <li><strong>Upazila (Lalpur):</strong> <a href="http://lalpur.natore.gov.bd/" target="_blank" rel="noopener noreferrer">Lalpur Upazila Portal</a></li>
-          </ul>
-        </li>
-      </ol>
+        <h2 class="section-title">Projects &amp; Initiatives</h2>
+        <p class="section-subtitle">Ideas and builds driven by curiosity in math, technology, and impact.</p>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-banner">Math &amp; Logic</div>
+                <div class="project-content">
+                    <h3>Analytical Problem Solving</h3>
+                    <p>Exploring mathematical reasoning, logical patterns, and structured problem-solving methods.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-banner">IT &amp; Web</div>
+                <div class="project-content">
+                    <h3>Personal Portfolio &amp; Web Builds</h3>
+                    <p>Designing clean, responsive web pages and learning modern information technology tools.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-banner">Impact Vision</div>
+                <div class="project-content">
+                    <h3>Better Future for My Country</h3>
+                    <p>Focused on growing skills in tech and innovation to contribute positively to society and my nation.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
+    <!-- Contact Section -->
     <section id="contact">
-      <h2>Contact</h2>
-      <p>Email: reduan@example.com</p>
+        <div class="contact-box">
+            <h2 class="section-title">Contact</h2>
+            <p class="section-subtitle" style="margin-bottom: 1rem;">Connect with Reduan Ahammed from Lalpur, Natore.</p>
+
+            <div class="contact-info">
+                <div class="contact-item">🎓 Rajshahi Cantonment Public School &amp; College</div>
+                <div class="contact-item">📍 Lalpur, Natore</div>
+                <div class="contact-item">✉️ reduantasking@example.com</div>
+            </div>
+        </div>
     </section>
-  </main>
 
-  <footer>
-    <p>&copy; 2026 Reduan Tasking. All rights reserved.</p>
-  </footer>
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Reduan Tasking (Reduan Ahammed). All Rights Reserved.</p>
+    </footer>
 
-  <script>
-    const aboutCard = document.getElementById('about');
-    const aboutContent = document.getElementById('about-content');
-    const aboutHint = document.getElementById('about-hint');
-
-    function toggleAbout() {
-      const isOpen = aboutContent.classList.toggle('open');
-      aboutCard.setAttribute('aria-expanded', isOpen);
-      aboutHint.textContent = isOpen ? 'Click to hide' : 'Click to view';
-    }
-
-    aboutCard.addEventListener('click', toggleAbout);
-    aboutCard.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        toggleAbout();
-      }
-    });
-  </script>
 </body>
 </html>
