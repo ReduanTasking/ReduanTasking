@@ -19,7 +19,7 @@
         body {
             position: relative;
             min-height: 100vh;
-            color: #1e293b;
+            color: #0f172a;
             line-height: 1.65;
             background-color: #d8f3dc;
         }
@@ -40,12 +40,12 @@
 
         /* Right-to-Left Marquee Banner (Light Paste Color) */
         .marquee-container {
-            background-color: #c8f7dc;
+            background-color: rgba(200, 247, 220, 0.82);
             color: #065f46;
             padding: 10px 0;
             overflow: hidden;
             white-space: nowrap;
-            border-bottom: 1px solid #99e2b4;
+            border-bottom: 1px solid rgba(6, 95, 70, 0.25);
             font-weight: 600;
             font-size: 0.95rem;
         }
@@ -75,14 +75,13 @@
 
         /* Navigation Bar */
         header {
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.14);
         }
 
         nav {
@@ -92,6 +91,8 @@
             justify-content: space-between;
             align-items: center;
             padding: 1rem 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
 
         .logo {
@@ -104,13 +105,14 @@
         .nav-links {
             list-style: none;
             display: flex;
-            gap: 2rem;
+            flex-wrap: wrap;
+            gap: 1.5rem;
         }
 
         .nav-links a {
             text-decoration: none;
-            color: #1e293b;
-            font-weight: 500;
+            color: #0f172a;
+            font-weight: 600;
             transition: color 0.3s ease;
         }
 
@@ -128,22 +130,20 @@
         }
 
         .hero-card {
-            background: rgba(255, 255, 255, 0.76);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: transparent;
+            border: 1px solid rgba(15, 23, 42, 0.22);
             border-radius: 20px;
             padding: 3rem 2.5rem;
             max-width: 780px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
         }
 
         .hero-badge {
             display: inline-block;
-            background-color: #d1fae5;
+            background-color: rgba(209, 250, 229, 0.72);
             color: #065f46;
+            border: 1px solid rgba(6, 95, 70, 0.25);
             padding: 0.4rem 1rem;
             border-radius: 999px;
             font-size: 0.85rem;
@@ -159,21 +159,22 @@
         }
 
         .hero h1 span {
-            color: #0d9488;
+            color: #0f766e;
         }
 
         .hero-subtitle {
             font-size: 1.05rem;
             font-weight: 600;
-            color: #334155;
+            color: #1e293b;
             margin-bottom: 1rem;
         }
 
         .hero p {
             max-width: 620px;
             margin: 0 auto 2rem;
-            color: #334155;
+            color: #1e293b;
             font-size: 1rem;
+            font-weight: 500;
         }
 
         .btn-group {
@@ -185,12 +186,13 @@
 
         .btn {
             display: inline-block;
-            background-color: #0d9488;
+            background-color: rgba(13, 148, 136, 0.9);
             color: #ffffff;
             padding: 0.8rem 1.8rem;
             border-radius: 10px;
             text-decoration: none;
             font-weight: 600;
+            border: 1px solid rgba(15, 118, 110, 0.6);
             transition: background 0.3s ease, transform 0.2s ease;
         }
 
@@ -200,13 +202,13 @@
         }
 
         .btn-outline {
-            background-color: rgba(255, 255, 255, 0.85);
+            background-color: transparent;
             color: #0f172a;
-            border: 1px solid #cbd5e1;
+            border: 1px solid rgba(15, 23, 42, 0.35);
         }
 
         .btn-outline:hover {
-            background-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.35);
         }
 
         /* Section Common Styles */
@@ -309,15 +311,14 @@
             border-radius: 20px;
             overflow: hidden;
             padding: 2.5rem 2rem;
-            background-color: #071324;
+            background-color: transparent;
             background-image:
-                linear-gradient(rgba(7, 19, 36, 0.68), rgba(10, 29, 52, 0.78)),
+                linear-gradient(rgba(7, 19, 36, 0.45), rgba(10, 29, 52, 0.55)),
                 url('the_following_file_646132_ready_to_use.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            box-shadow: 0 14px 36px rgba(7, 19, 36, 0.25);
-            border: 1px solid rgba(153, 246, 228, 0.35);
+            border: 1px solid rgba(153, 246, 228, 0.55);
             color: #f8fafc;
         }
 
@@ -334,7 +335,7 @@
         }
 
         .latest-projects-header p {
-            color: #cbd5e1;
+            color: #f1f5f9;
             font-size: 0.98rem;
         }
 
@@ -347,20 +348,17 @@
         .project-source-card {
             display: block;
             text-decoration: none;
-            background: rgba(15, 23, 42, 0.72);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(153, 246, 228, 0.3);
+            background: transparent;
+            border: 1px solid rgba(153, 246, 228, 0.55);
             border-radius: 14px;
             padding: 1.4rem;
             color: #ffffff;
-            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
         .project-source-card:hover {
             transform: translateY(-4px);
             border-color: #5eead4;
-            background: rgba(19, 42, 68, 0.88);
         }
 
         .project-source-title {
@@ -371,7 +369,7 @@
         }
 
         .project-source-card p {
-            color: #e2e8f0;
+            color: #f8fafc;
             font-size: 0.93rem;
             margin-bottom: 0.75rem;
         }
@@ -385,13 +383,10 @@
 
         /* RAJCPSC Box */
         .rajcpsc-box {
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(153, 226, 180, 0.9);
+            background: transparent;
+            border: 1px solid rgba(15, 23, 42, 0.24);
             border-radius: 20px;
             padding: 2.5rem 2.25rem;
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
         }
 
         .rajcpsc-header {
@@ -401,8 +396,9 @@
 
         .rajcpsc-badge {
             display: inline-block;
-            background-color: #d1fae5;
+            background-color: rgba(209, 250, 229, 0.72);
             color: #065f46;
+            border: 1px solid rgba(6, 95, 70, 0.25);
             padding: 0.35rem 1rem;
             border-radius: 999px;
             font-size: 0.82rem;
@@ -418,9 +414,37 @@
         }
 
         .rajcpsc-header p {
-            color: #334155;
+            color: #1e293b;
             font-weight: 600;
             font-size: 1.05rem;
+        }
+
+        .rajcpsc-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0 auto 1.75rem;
+        }
+
+        .rajcpsc-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            color: #065f46;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 10px;
+            border: 1px solid rgba(15, 118, 110, 0.4);
+            background: transparent;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .rajcpsc-link-btn:hover {
+            transform: translateY(-2px);
+            border-color: #0f766e;
         }
 
         .rajcpsc-media-grid {
@@ -438,17 +462,15 @@
             justify-content: space-between;
             border-radius: 16px;
             overflow: hidden;
-            border: 1px solid rgba(153, 226, 180, 0.9);
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
-            background: rgba(248, 250, 252, 0.9);
+            border: 1px solid rgba(15, 23, 42, 0.24);
+            background: transparent;
             cursor: pointer;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
         .rajcpsc-photo-frame:hover,
         .rajcpsc-video-frame:hover {
             transform: translateY(-4px);
-            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
             border-color: #0d9488;
         }
 
@@ -458,23 +480,26 @@
             width: 100%;
             height: 320px;
             object-fit: cover;
-            background-color: #0f172a;
+            background-color: transparent;
             pointer-events: none;
         }
 
         .rajcpsc-photo-caption {
             padding: 0.65rem 1rem;
             font-size: 0.88rem;
-            font-weight: 500;
-            color: #334155;
+            font-weight: 600;
+            color: #0f172a;
             text-align: center;
-            background: rgba(240, 253, 244, 0.9);
-            border-top: 1px solid rgba(153, 226, 180, 0.7);
+            background: transparent;
+            border-top: 1px solid rgba(15, 23, 42, 0.18);
         }
 
         .rajcpsc-motto {
-            background: rgba(200, 247, 220, 0.6);
+            background: transparent;
             border-left: 4px solid #0d9488;
+            border-top: 1px solid rgba(15, 118, 110, 0.22);
+            border-right: 1px solid rgba(15, 118, 110, 0.22);
+            border-bottom: 1px solid rgba(15, 118, 110, 0.22);
             padding: 0.9rem 1.25rem;
             border-radius: 10px;
             text-align: center;
@@ -486,11 +511,12 @@
         }
 
         .rajcpsc-text {
-            color: #1e293b;
+            color: #0f172a;
             font-size: 1rem;
+            font-weight: 500;
             text-align: center;
             max-width: 860px;
-            margin: 0 auto 1.75rem;
+            margin: 0 auto 1.25rem;
         }
 
         .rajcpsc-highlights {
@@ -500,8 +526,8 @@
         }
 
         .rajcpsc-highlight-card {
-            background: rgba(248, 250, 252, 0.88);
-            border: 1px solid #cbd5e1;
+            background: transparent;
+            border: 1px solid rgba(15, 23, 42, 0.22);
             border-radius: 12px;
             padding: 1rem 1.2rem;
             text-align: center;
@@ -513,7 +539,7 @@
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.04em;
-            color: #0d9488;
+            color: #0f766e;
             margin-bottom: 0.25rem;
         }
 
@@ -523,15 +549,72 @@
             color: #0f172a;
         }
 
-        /* Gallery Box */
-        .gallery-box {
-            background: rgba(255, 255, 255, 0.82);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(153, 226, 180, 0.9);
+        /* Live Location Box */
+        .location-box {
+            background: transparent;
+            border: 1px solid rgba(15, 23, 42, 0.24);
             border-radius: 20px;
             padding: 2.5rem 2.25rem;
-            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
+        }
+
+        .location-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .location-badge {
+            display: inline-block;
+            background-color: rgba(209, 250, 229, 0.72);
+            color: #065f46;
+            border: 1px solid rgba(6, 95, 70, 0.25);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .location-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f766e;
+            margin-bottom: 0.35rem;
+        }
+
+        .location-header p {
+            color: #1e293b;
+            font-size: 0.98rem;
+            font-weight: 500;
+        }
+
+        .map-frame-wrap {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(15, 23, 42, 0.24);
+            background: transparent;
+        }
+
+        .map-frame-wrap iframe {
+            display: block;
+            width: 100%;
+            height: 400px;
+            border: 0;
+        }
+
+        .location-actions {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+
+        /* Gallery Box */
+        .gallery-box {
+            background: transparent;
+            border: 1px solid rgba(15, 23, 42, 0.24);
+            border-radius: 20px;
+            padding: 2.5rem 2.25rem;
         }
 
         .gallery-header {
@@ -541,8 +624,9 @@
 
         .gallery-badge {
             display: inline-block;
-            background-color: #d1fae5;
+            background-color: rgba(209, 250, 229, 0.72);
             color: #065f46;
+            border: 1px solid rgba(6, 95, 70, 0.25);
             padding: 0.35rem 1rem;
             border-radius: 999px;
             font-size: 0.82rem;
@@ -558,7 +642,7 @@
         }
 
         .gallery-header p {
-            color: #334155;
+            color: #1e293b;
             font-size: 0.98rem;
             font-weight: 500;
         }
@@ -573,18 +657,16 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            background: rgba(248, 250, 252, 0.92);
-            border: 1px solid rgba(153, 226, 180, 0.85);
+            background: transparent;
+            border: 1px solid rgba(15, 23, 42, 0.22);
             border-radius: 16px;
             overflow: hidden;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
             cursor: pointer;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
         .gallery-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
             border-color: #0d9488;
         }
 
@@ -603,21 +685,20 @@
             font-weight: 600;
             color: #0f172a;
             text-align: center;
-            background: rgba(240, 253, 244, 0.95);
-            border-top: 1px solid rgba(153, 226, 180, 0.7);
+            background: transparent;
+            border-top: 1px solid rgba(15, 23, 42, 0.18);
         }
 
         /* Make standalone photos/videos anywhere in the portfolio clickable */
         section img:not(.rajcpsc-photo-frame img):not(.gallery-card img),
         section video:not(.rajcpsc-video-frame video):not(.gallery-card video) {
             cursor: pointer;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease;
         }
 
         section img:not(.rajcpsc-photo-frame img):not(.gallery-card img):hover,
         section video:not(.rajcpsc-video-frame video):not(.gallery-card video):hover {
             transform: scale(1.01);
-            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
         }
 
         /* Lightbox Modal */
@@ -706,14 +787,11 @@
 
         /* Contact Section */
         .contact-box {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            background: transparent;
+            border: 1px solid rgba(15, 23, 42, 0.24);
             padding: 2.5rem 2rem;
             border-radius: 16px;
             text-align: center;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
         }
 
         .contact-info {
@@ -725,20 +803,23 @@
         }
 
         .contact-item {
-            background: rgba(241, 245, 249, 0.9);
+            background: transparent;
+            border: 1px solid rgba(15, 23, 42, 0.22);
             padding: 0.75rem 1.35rem;
             border-radius: 10px;
-            font-weight: 500;
-            color: #1e293b;
+            font-weight: 600;
+            color: #0f172a;
+            text-decoration: none;
         }
 
         /* Footer */
         footer {
             text-align: center;
             padding: 1.75rem;
-            background: rgba(15, 23, 42, 0.88);
-            backdrop-filter: blur(8px);
-            color: #e2e8f0;
+            background: transparent;
+            border-top: 1px solid rgba(15, 23, 42, 0.18);
+            color: #0f172a;
+            font-weight: 500;
             font-size: 0.9rem;
             margin-top: 2.5rem;
         }
@@ -753,6 +834,7 @@
                 font-size: 0.9rem;
             }
             .rajcpsc-box,
+            .location-box,
             .gallery-box {
                 padding: 2rem 1.4rem;
             }
@@ -762,6 +844,9 @@
             .rajcpsc-photo-frame img,
             .rajcpsc-video-frame video {
                 height: 240px;
+            }
+            .map-frame-wrap iframe {
+                height: 280px;
             }
             .gallery-card img,
             .gallery-card video {
@@ -789,6 +874,7 @@
                 <li><a href="#about">About Me</a></li>
                 <li><a href="#latest-projects">Latest projects</a></li>
                 <li><a href="#rajcpsc">RAJCPSC</a></li>
+                <li><a href="#live-location">Live Location of RAJCPSC</a></li>
                 <li><a href="#gallery">Gallery</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -899,6 +985,15 @@
                 Rajshahi Cantonment Public School &amp; College is one of the most well-known educational institutions all over Bangladesh for its outstanding performance both in academic and co-curricular activities. Established in 2013, this institution has achieved extraordinary results to this day, and both the teachers and the students are very industrious and polite.
             </p>
 
+            <div class="rajcpsc-links">
+                <a href="https://www.rajcpsc.edu.bd" target="_blank" rel="noopener noreferrer" class="rajcpsc-link-btn">
+                    🌐 RAJCPSC Official Website &rarr;
+                </a>
+                <a href="https://www.facebook.com/search/top?q=RAJCPSC%20THISWEEK" target="_blank" rel="noopener noreferrer" class="rajcpsc-link-btn">
+                    📘 RAJCPSC This Week (Facebook) &rarr;
+                </a>
+            </div>
+
             <div class="rajcpsc-highlights">
                 <div class="rajcpsc-highlight-card">
                     <span class="rajcpsc-highlight-label">Established</span>
@@ -927,6 +1022,33 @@
                     </video>
                     <div class="rajcpsc-photo-caption">RAJCPSC Inter-House Annual Sports Day 2025 (Click to open)</div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Location of RAJCPSC Box -->
+    <section id="live-location">
+        <div class="location-box">
+            <div class="location-header">
+                <span class="location-badge">Campus Map</span>
+                <h2>Live Location of RAJCPSC</h2>
+                <p>Rajshahi Cantonment, Boalia, Rajshahi-6202, Bangladesh (24.38775° N, 88.59994° E)</p>
+            </div>
+
+            <div class="map-frame-wrap">
+                <iframe
+                    src="https://maps.google.com/maps?q=24.38775,88.59994+(Rajshahi%20Cantonment%20Public%20School%20%26%20College)&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    title="Live Google Map location of Rajshahi Cantonment Public School and College"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="location-actions">
+                <a href="https://www.google.com/maps/search/?api=1&query=24.38775,88.59994" target="_blank" rel="noopener noreferrer" class="btn">
+                    📍 Open Exact Location in Google Maps &rarr;
+                </a>
             </div>
         </div>
     </section>
@@ -1074,7 +1196,6 @@
                 return null;
             }
 
-            // Collect all explicit media containers plus every standalone image/video outside the lightbox
             const triggers = new Set(document.querySelectorAll('[data-src]'));
             document.querySelectorAll('img, video').forEach((mediaEl) => {
                 if (mediaEl.closest('#mediaLightbox')) return;
