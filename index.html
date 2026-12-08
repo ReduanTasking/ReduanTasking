@@ -444,6 +444,15 @@
             border: 1px solid rgba(153, 226, 180, 0.9);
             box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
             background: rgba(248, 250, 252, 0.9);
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .rajcpsc-photo-frame:hover,
+        .rajcpsc-video-frame:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.16);
+            border-color: #0d9488;
         }
 
         .rajcpsc-photo-frame img,
@@ -453,6 +462,7 @@
             height: 320px;
             object-fit: cover;
             background-color: #0f172a;
+            pointer-events: none;
         }
 
         .rajcpsc-photo-caption {
@@ -571,19 +581,23 @@
             border-radius: 16px;
             overflow: hidden;
             box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .gallery-card:hover {
             transform: translateY(-4px);
             box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+            border-color: #0d9488;
         }
 
-        .gallery-card img {
+        .gallery-card img,
+        .gallery-card video {
             display: block;
             width: 100%;
             height: 230px;
             object-fit: cover;
+            pointer-events: none;
         }
 
         .gallery-caption {
@@ -594,6 +608,103 @@
             text-align: center;
             background: rgba(240, 253, 244, 0.95);
             border-top: 1px solid rgba(153, 226, 180, 0.7);
+        }
+
+        /* Make standalone photos/videos anywhere in the portfolio clickable */
+        section img:not(.rajcpsc-photo-frame img):not(.gallery-card img),
+        section video:not(.rajcpsc-video-frame video):not(.gallery-card video) {
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        section img:not(.rajcpsc-photo-frame img):not(.gallery-card img):hover,
+        section video:not(.rajcpsc-video-frame video):not(.gallery-card video):hover {
+            transform: scale(1.01);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+        }
+
+        /* Lightbox Modal */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background: rgba(7, 19, 36, 0.86);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .lightbox-modal.open {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            background: #ffffff;
+            border-radius: 18px;
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 12px;
+            right: 14px;
+            z-index: 10;
+            width: 38px;
+            height: 38px;
+            border: none;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #ffffff;
+            font-size: 1.4rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .lightbox-close:hover {
+            background: #0d9488;
+        }
+
+        .lightbox-media-wrap {
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-height: 75vh;
+        }
+
+        .lightbox-media-wrap img,
+        .lightbox-media-wrap video {
+            display: block;
+            max-width: 100%;
+            max-height: 75vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .lightbox-media-wrap video {
+            width: 100%;
+        }
+
+        .lightbox-caption {
+            padding: 1rem 1.25rem;
+            background: #f0fdf4;
+            color: #0f172a;
+            font-size: 0.96rem;
+            font-weight: 600;
+            text-align: center;
+            border-top: 1px solid #bbf7d0;
         }
 
         /* Contact Section */
@@ -655,7 +766,8 @@
             .rajcpsc-video-frame video {
                 height: 240px;
             }
-            .gallery-card img {
+            .gallery-card img,
+            .gallery-card video {
                 height: 200px;
             }
         }
@@ -806,17 +918,17 @@
             </div>
 
             <div class="rajcpsc-media-grid">
-                <div class="rajcpsc-photo-frame">
+                <div class="rajcpsc-photo-frame" role="button" tabindex="0" data-type="image" data-src="IMG_20241101_072212~2.jpg" data-caption="Rajshahi Cantonment Public School & College (01/11/2024)">
                     <img src="IMG_20241101_072212~2.jpg" alt="Rajshahi Cantonment Public School & College campus building">
                     <div class="rajcpsc-photo-caption">Rajshahi Cantonment Public School &amp; College (01/11/2024)</div>
                 </div>
 
-                <div class="rajcpsc-video-frame">
-                    <video controls preload="metadata" playsinline>
-                        <source src="lv_0_20261209014321.mp4" type="video/mp4">
+                <div class="rajcpsc-video-frame" role="button" tabindex="0" data-type="video" data-src="video_1.mp4" data-caption="RAJCPSC Inter-House Annual Sports Day 2025">
+                    <video preload="metadata" playsinline muted>
+                        <source src="video_1.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
-                    <div class="rajcpsc-photo-caption">RAJCPSC Inter-House Annual Sports Day 2025</div>
+                    <div class="rajcpsc-photo-caption">RAJCPSC Inter-House Annual Sports Day 2025 (Click to open)</div>
                 </div>
             </div>
         </div>
@@ -828,32 +940,41 @@
             <div class="gallery-header">
                 <span class="gallery-badge">Moments &amp; Milestones</span>
                 <h2>Gallery</h2>
-                <p>Selected memories, achievements, and campus snapshots.</p>
+                <p>Click any photo or video to open a larger view.</p>
             </div>
 
             <div class="gallery-grid">
-                <div class="gallery-card">
+                <div class="gallery-card" role="button" tabindex="0" data-type="image" data-src="FB_IMG_1796757007976.jpg" data-caption="Freshers' Reception 2026 (HSC Session: 2026–2027)">
                     <img src="FB_IMG_1796757007976.jpg" alt="RAJCPSC Freshers' Reception 2026 banner">
                     <div class="gallery-caption">Freshers' Reception 2026 (HSC Session: 2026–2027)</div>
                 </div>
 
-                <div class="gallery-card">
+                <div class="gallery-card" role="button" tabindex="0" data-type="image" data-src="FB_IMG_1796756833880.jpg" data-caption="12 Years of Pioneer Teachers (Then & Now)">
                     <img src="FB_IMG_1796756833880.jpg" alt="12 Years of Pioneer Teachers collage">
                     <div class="gallery-caption">12 Years of Pioneer Teachers (Then &amp; Now)</div>
                 </div>
 
-                <div class="gallery-card">
+                <div class="gallery-card" role="button" tabindex="0" data-type="image" data-src="FB_IMG_1796756489379.jpg" data-caption="College Section Champion — Inter Cantonment Competition">
                     <img src="FB_IMG_1796756489379.jpg" alt="Inter Cantonment English Medium Schools and Colleges Champion">
                     <div class="gallery-caption">College Section Champion — Inter Cantonment Competition</div>
                 </div>
 
-                <div class="gallery-card">
+                <div class="gallery-card" role="button" tabindex="0" data-type="image" data-src="kadam.jpeg" data-caption="Kadam Section Group Photo">
                     <img src="kadam.jpeg" alt="Kadam section group photo">
                     <div class="gallery-caption">Kadam Section Group Photo</div>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- Lightbox Modal for Photos & Videos -->
+    <div id="mediaLightbox" class="lightbox-modal" aria-hidden="true">
+        <div class="lightbox-content" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+            <div class="lightbox-media-wrap" id="lightboxMediaWrap"></div>
+            <div class="lightbox-caption" id="lightboxCaption"></div>
+        </div>
+    </div>
 
     <!-- Contact Section -->
     <section id="contact">
@@ -874,6 +995,139 @@
     <footer>
         <p>&copy; 2026 Reduan Tasking (Reduan Ahammed). All Rights Reserved.</p>
     </footer>
+
+    <script>
+        (function () {
+            const modal = document.getElementById('mediaLightbox');
+            const mediaWrap = document.getElementById('lightboxMediaWrap');
+            const captionEl = document.getElementById('lightboxCaption');
+            const closeBtn = document.getElementById('lightboxClose');
+
+            function openMediaLightbox({ type, src, caption }) {
+                if (!src) return;
+                mediaWrap.innerHTML = '';
+
+                if (type === 'video') {
+                    const video = document.createElement('video');
+                    video.src = src;
+                    video.controls = true;
+                    video.autoplay = true;
+                    video.playsInline = true;
+                    mediaWrap.appendChild(video);
+                } else {
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = caption || 'Portfolio photo';
+                    mediaWrap.appendChild(img);
+                }
+
+                captionEl.textContent = caption || '';
+                captionEl.style.display = caption ? 'block' : 'none';
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                const activeVideo = mediaWrap.querySelector('video');
+                if (activeVideo) {
+                    activeVideo.pause();
+                }
+                mediaWrap.innerHTML = '';
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            function getMediaDataFromTrigger(trigger) {
+                const explicitType = trigger.getAttribute('data-type');
+                const explicitSrc = trigger.getAttribute('data-src');
+                const explicitCaption = trigger.getAttribute('data-caption');
+
+                if (explicitSrc) {
+                    return {
+                        type: explicitType || (explicitSrc.match(/\.(mp4|webm|ogg)$/i) ? 'video' : 'image'),
+                        src: explicitSrc,
+                        caption: explicitCaption || trigger.innerText.trim()
+                    };
+                }
+
+                if (trigger.tagName === 'VIDEO') {
+                    const sourceEl = trigger.querySelector('source');
+                    const videoSrc = trigger.currentSrc || trigger.getAttribute('src') || (sourceEl && sourceEl.getAttribute('src'));
+                    const card = trigger.closest('[data-caption], .rajcpsc-video-frame, .gallery-card');
+                    const captionNode = card && card.querySelector('.rajcpsc-photo-caption, .gallery-caption');
+                    return {
+                        type: 'video',
+                        src: videoSrc,
+                        caption: explicitCaption || (card && card.getAttribute('data-caption')) || (captionNode && captionNode.textContent.trim()) || trigger.getAttribute('title') || ''
+                    };
+                }
+
+                if (trigger.tagName === 'IMG') {
+                    const card = trigger.closest('[data-caption], .rajcpsc-photo-frame, .gallery-card');
+                    const captionNode = card && card.querySelector('.rajcpsc-photo-caption, .gallery-caption');
+                    return {
+                        type: 'image',
+                        src: trigger.currentSrc || trigger.getAttribute('src'),
+                        caption: explicitCaption || (card && card.getAttribute('data-caption')) || (captionNode && captionNode.textContent.trim()) || trigger.getAttribute('alt') || ''
+                    };
+                }
+
+                return null;
+            }
+
+            // Collect all explicit media containers plus every standalone image/video outside the lightbox
+            const triggers = new Set(document.querySelectorAll('[data-src]'));
+            document.querySelectorAll('img, video').forEach((mediaEl) => {
+                if (mediaEl.closest('#mediaLightbox')) return;
+                const parentTrigger = mediaEl.closest('[data-src]');
+                if (!parentTrigger) {
+                    if (!mediaEl.hasAttribute('tabindex')) {
+                        mediaEl.setAttribute('tabindex', '0');
+                    }
+                    if (!mediaEl.hasAttribute('role')) {
+                        mediaEl.setAttribute('role', 'button');
+                    }
+                    triggers.add(mediaEl);
+                }
+            });
+
+            triggers.forEach((trigger) => {
+                trigger.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    const data = getMediaDataFromTrigger(trigger);
+                    if (data) {
+                        openMediaLightbox(data);
+                    }
+                });
+
+                trigger.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        const data = getMediaDataFromTrigger(trigger);
+                        if (data) {
+                            openMediaLightbox(data);
+                        }
+                    }
+                });
+            });
+
+            closeBtn.addEventListener('click', closeLightbox);
+
+            modal.addEventListener('click', (event) => {
+                if (event.target === modal) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape' && modal.classList.contains('open')) {
+                    closeLightbox();
+                }
+            });
+        })();
+    </script>
 
 </body>
 </html>
