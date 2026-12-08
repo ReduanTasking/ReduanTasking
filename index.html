@@ -40,7 +40,7 @@
 
         /* Right-to-Left Marquee Banner (Light Paste Color) */
         .marquee-container {
-            background-color: #c8f7dc; /* Light paste background */
+            background-color: #c8f7dc;
             color: #065f46;
             padding: 10px 0;
             overflow: hidden;
@@ -386,6 +386,124 @@
             color: #5eead4;
         }
 
+        /* RAJCPSC Box */
+        .rajcpsc-box {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(153, 226, 180, 0.9);
+            border-radius: 20px;
+            padding: 2.5rem 2.25rem;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.09);
+        }
+
+        .rajcpsc-header {
+            text-align: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .rajcpsc-badge {
+            display: inline-block;
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+        }
+
+        .rajcpsc-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f766e;
+            margin-bottom: 0.25rem;
+        }
+
+        .rajcpsc-header p {
+            color: #334155;
+            font-weight: 600;
+            font-size: 1.05rem;
+        }
+
+        .rajcpsc-photo-frame {
+            max-width: 760px;
+            margin: 0 auto 1.5rem;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(153, 226, 180, 0.9);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+            background: rgba(248, 250, 252, 0.9);
+        }
+
+        .rajcpsc-photo-frame img {
+            display: block;
+            width: 100%;
+            max-height: 430px;
+            object-fit: cover;
+        }
+
+        .rajcpsc-photo-caption {
+            padding: 0.65rem 1rem;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: #334155;
+            text-align: center;
+            background: rgba(240, 253, 244, 0.9);
+            border-top: 1px solid rgba(153, 226, 180, 0.7);
+        }
+
+        .rajcpsc-motto {
+            background: rgba(200, 247, 220, 0.6);
+            border-left: 4px solid #0d9488;
+            padding: 0.9rem 1.25rem;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #065f46;
+            margin: 1.25rem auto 1.5rem;
+            max-width: 680px;
+        }
+
+        .rajcpsc-text {
+            color: #1e293b;
+            font-size: 1rem;
+            text-align: center;
+            max-width: 860px;
+            margin: 0 auto 1.75rem;
+        }
+
+        .rajcpsc-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .rajcpsc-highlight-card {
+            background: rgba(248, 250, 252, 0.88);
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            text-align: center;
+        }
+
+        .rajcpsc-highlight-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #0d9488;
+            margin-bottom: 0.25rem;
+        }
+
+        .rajcpsc-highlight-value {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
         /* Contact Section */
         .contact-box {
             background: rgba(255, 255, 255, 0.8);
@@ -434,6 +552,9 @@
                 gap: 1rem;
                 font-size: 0.9rem;
             }
+            .rajcpsc-box {
+                padding: 2rem 1.4rem;
+            }
         }
     </style>
 </head>
@@ -455,6 +576,7 @@
             <ul class="nav-links">
                 <li><a href="#about">About Me</a></li>
                 <li><a href="#latest-projects">Latest projects</a></li>
+                <li><a href="#rajcpsc">RAJCPSC</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -547,6 +669,45 @@
         </div>
     </section>
 
+    <!-- RAJCPSC Box -->
+    <section id="rajcpsc">
+        <div class="rajcpsc-box">
+            <div class="rajcpsc-header">
+                <span class="rajcpsc-badge">My Institution</span>
+                <h2>RAJCPSC</h2>
+                <p>Rajshahi Cantonment Public School &amp; College</p>
+            </div>
+
+            <div class="rajcpsc-photo-frame">
+                <img src="IMG_20241101_072212~2.jpg" alt="Rajshahi Cantonment Public School & College campus building">
+                <div class="rajcpsc-photo-caption">Rajshahi Cantonment Public School &amp; College (01/11/2024)</div>
+            </div>
+
+            <div class="rajcpsc-motto">
+                &ldquo;আলোকিত মানুষ চাই, শিক্ষার বিকল্প নাই&rdquo;
+            </div>
+
+            <p class="rajcpsc-text">
+                Rajshahi Cantonment Public School &amp; College is one of the most well-known educational institutions all over Bangladesh for its outstanding performance both in academic and co-curricular activities. Established in 2013, this institution has achieved extraordinary results to this day, and both the teachers and the students are very industrious and polite.
+            </p>
+
+            <div class="rajcpsc-highlights">
+                <div class="rajcpsc-highlight-card">
+                    <span class="rajcpsc-highlight-label">Established</span>
+                    <span class="rajcpsc-highlight-value">2013</span>
+                </div>
+                <div class="rajcpsc-highlight-card">
+                    <span class="rajcpsc-highlight-label">Present Principal</span>
+                    <span class="rajcpsc-highlight-value">Lft. Col. Nayeem Abdullah BPM G+</span>
+                </div>
+                <div class="rajcpsc-highlight-card">
+                    <span class="rajcpsc-highlight-label">Vice Principal</span>
+                    <span class="rajcpsc-highlight-value">Tasnuva Rubayat Amin</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact">
         <div class="contact-box">
@@ -556,7 +717,7 @@
             <div class="contact-info">
                 <div class="contact-item">🎓 Rajshahi Cantonment Public School &amp; College</div>
                 <div class="contact-item">📍 Lalpur, Natore</div>
-                <div class="contact-item">✉️ reduantasking@example.com</div>
+                <a href="mailto:reduantasking@example.com" class="contact-item">✉️ reduantasking@example.com</a>
             </div>
         </div>
     </section>
