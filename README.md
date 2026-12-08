@@ -231,11 +231,12 @@
             font-weight: 500;
         }
 
-        /* About Me Section */
+        /* About Me & Featured Skills Grid */
         .about-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
+            align-items: start;
         }
 
         .glass-card {
@@ -259,85 +260,130 @@
             font-size: 1rem;
         }
 
-        .info-list {
+        /* Featured Skills Box */
+        .featured-skills-box {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(200, 247, 220, 0.95);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+        }
+
+        .featured-skills-box h3 {
+            font-size: 1.25rem;
+            color: #065f46;
+            margin-bottom: 1rem;
+        }
+
+        .featured-skills-list {
             list-style: none;
             display: grid;
             gap: 0.75rem;
-            margin-bottom: 1.5rem;
         }
 
-        .info-list li {
-            background: rgba(241, 245, 249, 0.85);
-            padding: 0.65rem 1rem;
+        .featured-skills-list li {
+            background: rgba(200, 247, 220, 0.55);
+            border: 1px solid rgba(153, 226, 180, 0.8);
+            padding: 0.75rem 1rem;
             border-radius: 10px;
-            color: #1e293b;
-            font-size: 0.95rem;
-        }
-
-        .info-list strong {
-            color: #0f766e;
-        }
-
-        .skills-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-        }
-
-        .skill-tag {
-            background-color: #d1fae5;
-            color: #065f46;
-            padding: 0.45rem 0.95rem;
-            border-radius: 8px;
-            font-size: 0.88rem;
+            color: #0f172a;
             font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
-        /* Projects Grid */
+        .featured-skills-list li:hover {
+            transform: translateX(4px);
+            background: rgba(200, 247, 220, 0.85);
+        }
+
+        .featured-skills-list li::before {
+            content: "•";
+            color: #0d9488;
+            font-weight: 700;
+            margin-right: 0.6rem;
+        }
+
+        /* Latest Projects Box with Night Lighted Bangladesh Map Background */
+        .latest-projects-box {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            padding: 2.5rem 2rem;
+            background-color: #071324;
+            background-image:
+                linear-gradient(rgba(7, 19, 36, 0.74), rgba(10, 29, 52, 0.82)),
+                url('bangladesh-night-map.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            box-shadow: 0 14px 36px rgba(7, 19, 36, 0.25);
+            border: 1px solid rgba(153, 246, 228, 0.35);
+            color: #f8fafc;
+        }
+
+        .latest-projects-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .latest-projects-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.4rem;
+        }
+
+        .latest-projects-header p {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+        }
+
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.75rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
         }
 
-        .project-card {
-            background: rgba(255, 255, 255, 0.78);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-            transition: transform 0.3s ease;
+        .project-source-card {
+            display: block;
+            text-decoration: none;
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(153, 246, 228, 0.3);
+            border-radius: 14px;
+            padding: 1.4rem;
+            color: #ffffff;
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
         }
 
-        .project-card:hover {
-            transform: translateY(-5px);
+        .project-source-card:hover {
+            transform: translateY(-4px);
+            border-color: #5eead4;
+            background: rgba(19, 42, 68, 0.88);
         }
 
-        .project-banner {
-            height: 130px;
-            background: linear-gradient(135deg, rgba(153, 246, 228, 0.9), rgba(94, 234, 212, 0.9));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #065f46;
-            font-weight: 700;
+        .project-source-title {
             font-size: 1.15rem;
-        }
-
-        .project-content {
-            padding: 1.5rem;
-        }
-
-        .project-content h3 {
+            font-weight: 700;
+            color: #99f6e4;
             margin-bottom: 0.5rem;
-            color: #0f172a;
         }
 
-        .project-content p {
-            color: #334155;
-            font-size: 0.95rem;
+        .project-source-card p {
+            color: #e2e8f0;
+            font-size: 0.93rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .open-link-hint {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #5eead4;
         }
 
         /* Contact Section */
@@ -408,7 +454,7 @@
             <a href="#" class="logo">Reduan Tasking</a>
             <ul class="nav-links">
                 <li><a href="#about">About Me</a></li>
-                <li><a href="#projects">Projects</a></li>
+                <li><a href="#latest-projects">Latest projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -417,7 +463,7 @@
     <!-- Hero Section -->
     <div class="hero">
         <div class="hero-card">
-            <span class="hero-badge">Math &bull; IT &bull; Future Builder</span>
+            <span class="hero-badge">Math &bull; IT &bull; Engineering</span>
             <h1>Hi, I'm <span>Reduan Tasking</span></h1>
             <div class="hero-subtitle">Reduan Ahammed &mdash; Student, Math &amp; IT Enthusiast</div>
             <p>
@@ -425,18 +471,18 @@
             </p>
             <div class="btn-group">
                 <a href="#about" class="btn">About Me</a>
-                <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                <a href="#latest-projects" class="btn btn-outline">Latest projects</a>
             </div>
         </div>
     </div>
 
-    <!-- About Me Section -->
+    <!-- About Me & Featured Skills Section -->
     <section id="about">
         <h2 class="section-title">About Me</h2>
-        <p class="section-subtitle">My introduction, academic details, and vision.</p>
+        <p class="section-subtitle">My introduction and featured skills.</p>
 
         <div class="about-grid">
-            <!-- Introduction Card -->
+            <!-- About Me Introduction Card -->
             <div class="glass-card">
                 <h3>Introduction</h3>
                 <p class="intro-text">
@@ -448,54 +494,55 @@
                 </p>
             </div>
 
-            <!-- Academic Profile & Interests Card -->
-            <div class="glass-card">
-                <h3>Profile &amp; Passions</h3>
-                <ul class="info-list">
-                    <li><strong>Name:</strong> Reduan Ahammed (Reduan Tasking)</li>
-                    <li><strong>Institution:</strong> Rajshahi Cantonment Public School &amp; College</li>
-                    <li><strong>Class / Section / Roll:</strong> Standard: Eleven &bull; Section: kadam &bull; Roll: 034</li>
-                    <li><strong>Hometown:</strong> Lalpur, Natore</li>
-                    <li><strong>Goal:</strong> Doing something better for my country through Math &amp; IT</li>
+            <!-- Featured Skills Box -->
+            <div class="featured-skills-box">
+                <h3>Featured Skills</h3>
+                <ul class="featured-skills-list">
+                    <li>Equation solving</li>
+                    <li>IT engineering</li>
+                    <li>Analyse electronic equipments</li>
+                    <li>Engineering drawing</li>
                 </ul>
-                <div class="skills-container">
-                    <span class="skill-tag">Mathematics</span>
-                    <span class="skill-tag">Information Technology (IT)</span>
-                    <span class="skill-tag">Problem Solving</span>
-                    <span class="skill-tag">Web &amp; Tech</span>
-                </div>
             </div>
         </div>
     </section>
 
-    <!-- Projects Section -->
-    <section id="projects">
-        <h2 class="section-title">Projects &amp; Initiatives</h2>
-        <p class="section-subtitle">Ideas and builds driven by curiosity in math, technology, and impact.</p>
-
-        <div class="projects-grid">
-            <div class="project-card">
-                <div class="project-banner">Math &amp; Logic</div>
-                <div class="project-content">
-                    <h3>Analytical Problem Solving</h3>
-                    <p>Exploring mathematical reasoning, logical patterns, and structured problem-solving methods.</p>
-                </div>
+    <!-- Latest Projects Box -->
+    <section id="latest-projects">
+        <div class="latest-projects-box">
+            <div class="latest-projects-header">
+                <h2>Latest projects</h2>
+                <p>Click any online source below to open it in a new tab.</p>
             </div>
 
-            <div class="project-card">
-                <div class="project-banner">IT &amp; Web</div>
-                <div class="project-content">
-                    <h3>Personal Portfolio &amp; Web Builds</h3>
-                    <p>Designing clean, responsive web pages and learning modern information technology tools.</p>
-                </div>
-            </div>
+            <div class="projects-grid">
+                <!-- Google -->
+                <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="project-source-card">
+                    <div class="project-source-title">&bull; Google</div>
+                    <p>A well-known search engine</p>
+                    <span class="open-link-hint">Open Google &rarr;</span>
+                </a>
 
-            <div class="project-card">
-                <div class="project-banner">Impact Vision</div>
-                <div class="project-content">
-                    <h3>Better Future for My Country</h3>
-                    <p>Focused on growing skills in tech and innovation to contribute positively to society and my nation.</p>
-                </div>
+                <!-- Wikipedia -->
+                <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer" class="project-source-card">
+                    <div class="project-source-title">&bull; Wikipidia</div>
+                    <p>One of the best website for legal and scientific information</p>
+                    <span class="open-link-hint">Open Wikipidia &rarr;</span>
+                </a>
+
+                <!-- Bangladesh -->
+                <a href="https://en.wikipedia.org/wiki/Bangladesh" target="_blank" rel="noopener noreferrer" class="project-source-card">
+                    <div class="project-source-title">&bull; Bangladesh</div>
+                    <p>Our beautiful country</p>
+                    <span class="open-link-hint">Open Bangladesh &rarr;</span>
+                </a>
+
+                <!-- Rajshahi -->
+                <a href="https://en.wikipedia.org/wiki/Rajshahi" target="_blank" rel="noopener noreferrer" class="project-source-card">
+                    <div class="project-source-title">&bull; Rajshahi</div>
+                    <p>The most clean city of Bangladesh</p>
+                    <span class="open-link-hint">Open Rajshahi &rarr;</span>
+                </a>
             </div>
         </div>
     </section>
