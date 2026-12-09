@@ -234,12 +234,33 @@
             border: 1px solid rgba(15, 23, 42, 0.22);
             padding: 2rem;
             border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-circle-wrap {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #0f766e;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+        }
+
+        .profile-circle-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .glass-card h3 {
             font-size: 1.25rem;
             color: #0f172a;
             margin-bottom: 1rem;
+            width: 100%;
         }
 
         .intro-text {
@@ -749,6 +770,9 @@
 
         <div class="about-grid">
             <div class="glass-card">
+                <div class="profile-circle-wrap">
+                    <img src="2xjpgx84846e.jpg" alt="Reduan Ahammed">
+                </div>
                 <h3>Introduction</h3>
                 <p class="intro-text">
                     I'm Reduan Ahammed, a student of Rajshahi Cantonment Public School &amp; College.<br>
