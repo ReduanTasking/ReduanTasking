@@ -4,10 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reduan Tasking</title>
-    <!-- Google Fonts for modern typography -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Reset & Base Styles */
         * {
             margin: 0;
             padding: 0;
@@ -24,7 +22,6 @@
             background-color: #d8f3dc;
         }
 
-        /* Full-Page Background Image with Soft Light Overlay for Readability */
         body::before {
             content: "";
             position: fixed;
@@ -38,7 +35,6 @@
             z-index: -1;
         }
 
-        /* Right-to-Left Marquee Banner (Light Paste Color) */
         .marquee-container {
             background-color: rgba(200, 247, 220, 0.82);
             color: #065f46;
@@ -65,15 +61,10 @@
         }
 
         @keyframes scroll-right-to-left {
-            0% {
-                transform: translateX(0%);
-            }
-            100% {
-                transform: translateX(-50%);
-            }
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
         }
 
-        /* Navigation Bar */
         header {
             background: rgba(255, 255, 255, 0.45);
             backdrop-filter: blur(8px);
@@ -120,7 +111,6 @@
             color: #0d9488;
         }
 
-        /* Hero Section */
         .hero {
             max-width: 1100px;
             margin: auto;
@@ -211,7 +201,6 @@
             background-color: rgba(255, 255, 255, 0.35);
         }
 
-        /* Section Common Styles */
         section {
             max-width: 1100px;
             margin: auto;
@@ -233,7 +222,6 @@
             font-weight: 600;
         }
 
-        /* About Me & Featured Skills Grid */
         .about-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -246,7 +234,6 @@
             border: 1px solid rgba(15, 23, 42, 0.22);
             padding: 2rem;
             border-radius: 16px;
-            box-shadow: none;
         }
 
         .glass-card h3 {
@@ -261,13 +248,11 @@
             font-weight: 500;
         }
 
-        /* Featured Skills Box */
         .featured-skills-box {
             background: transparent;
             border: 1px solid rgba(6, 95, 70, 0.35);
             padding: 2rem;
             border-radius: 16px;
-            box-shadow: none;
         }
 
         .featured-skills-box h3 {
@@ -283,7 +268,6 @@
         }
 
         .featured-skills-list li {
-            background: transparent;
             border: 1px solid rgba(15, 118, 110, 0.35);
             padding: 0.75rem 1rem;
             border-radius: 10px;
@@ -305,13 +289,11 @@
             margin-right: 0.6rem;
         }
 
-        /* Latest Projects Box with Earth / Bangladesh Satellite View Background */
         .latest-projects-box {
             position: relative;
             border-radius: 20px;
             overflow: hidden;
             padding: 2.5rem 2rem;
-            background-color: transparent;
             background-image:
                 linear-gradient(rgba(7, 19, 36, 0.45), rgba(10, 29, 52, 0.55)),
                 url('1796726995361_2.jpg');
@@ -348,7 +330,6 @@
         .project-source-card {
             display: block;
             text-decoration: none;
-            background: transparent;
             border: 1px solid rgba(153, 246, 228, 0.55);
             border-radius: 14px;
             padding: 1.4rem;
@@ -381,20 +362,24 @@
             color: #5eead4;
         }
 
-        /* RAJCPSC Box */
-        .rajcpsc-box {
-            background: transparent;
+        .rajcpsc-box,
+        .location-box,
+        .gallery-box {
             border: 1px solid rgba(15, 23, 42, 0.24);
             border-radius: 20px;
             padding: 2.5rem 2.25rem;
         }
 
-        .rajcpsc-header {
+        .rajcpsc-header,
+        .location-header,
+        .gallery-header {
             text-align: center;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.5rem;
         }
 
-        .rajcpsc-badge {
+        .rajcpsc-badge,
+        .location-badge,
+        .gallery-badge {
             display: inline-block;
             background-color: rgba(209, 250, 229, 0.72);
             color: #065f46;
@@ -406,96 +391,24 @@
             margin-bottom: 0.6rem;
         }
 
-        .rajcpsc-header h2 {
+        .rajcpsc-header h2,
+        .location-header h2,
+        .gallery-header h2 {
             font-size: 2rem;
             font-weight: 700;
             color: #0f766e;
             margin-bottom: 0.25rem;
         }
 
-        .rajcpsc-header p {
+        .rajcpsc-header p,
+        .location-header p,
+        .gallery-header p {
             color: #1e293b;
             font-weight: 600;
-            font-size: 1.05rem;
-        }
-
-        .rajcpsc-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin: 0 auto 1.75rem;
-        }
-
-        .rajcpsc-link-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            text-decoration: none;
-            color: #065f46;
-            font-weight: 600;
-            font-size: 0.95rem;
-            padding: 0.65rem 1.25rem;
-            border-radius: 10px;
-            border: 1px solid rgba(15, 118, 110, 0.4);
-            background: transparent;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .rajcpsc-link-btn:hover {
-            transform: translateY(-2px);
-            border-color: #0f766e;
-        }
-
-        .rajcpsc-media-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-            align-items: stretch;
-        }
-
-        .rajcpsc-photo-frame,
-        .rajcpsc-video-frame {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(15, 23, 42, 0.24);
-            background: transparent;
-            cursor: pointer;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .rajcpsc-photo-frame:hover,
-        .rajcpsc-video-frame:hover {
-            transform: translateY(-4px);
-            border-color: #0d9488;
-        }
-
-        .rajcpsc-photo-frame img,
-        .rajcpsc-video-frame video {
-            display: block;
-            width: 100%;
-            height: 320px;
-            object-fit: cover;
-            background-color: transparent;
-            pointer-events: none;
-        }
-
-        .rajcpsc-photo-caption {
-            padding: 0.65rem 1rem;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: #0f172a;
-            text-align: center;
-            background: transparent;
-            border-top: 1px solid rgba(15, 23, 42, 0.18);
+            font-size: 1rem;
         }
 
         .rajcpsc-motto {
-            background: transparent;
             border-left: 4px solid #0d9488;
             border-top: 1px solid rgba(15, 118, 110, 0.22);
             border-right: 1px solid rgba(15, 118, 110, 0.22);
@@ -519,6 +432,33 @@
             margin: 0 auto 1.25rem;
         }
 
+        .rajcpsc-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 0 auto 1.75rem;
+        }
+
+        .rajcpsc-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            color: #065f46;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.65rem 1.25rem;
+            border-radius: 10px;
+            border: 1px solid rgba(15, 118, 110, 0.4);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .rajcpsc-link-btn:hover {
+            transform: translateY(-2px);
+            border-color: #0f766e;
+        }
+
         .rajcpsc-highlights {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -526,7 +466,6 @@
         }
 
         .rajcpsc-highlight-card {
-            background: transparent;
             border: 1px solid rgba(15, 23, 42, 0.22);
             border-radius: 12px;
             padding: 1rem 1.2rem;
@@ -549,49 +488,57 @@
             color: #0f172a;
         }
 
-        /* Live Location Box */
-        .location-box {
-            background: transparent;
+        .rajcpsc-media-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            align-items: stretch;
+        }
+
+        .rajcpsc-photo-frame,
+        .rajcpsc-video-frame,
+        .gallery-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-radius: 16px;
+            overflow: hidden;
             border: 1px solid rgba(15, 23, 42, 0.24);
-            border-radius: 20px;
-            padding: 2.5rem 2.25rem;
-        }
-
-        .location-header {
+            background: transparent;
+            cursor: pointer;
             text-align: center;
-            margin-bottom: 1.5rem;
+            transition: transform 0.25s ease, border-color 0.25s ease;
         }
 
-        .location-badge {
-            display: inline-block;
-            background-color: rgba(209, 250, 229, 0.72);
-            color: #065f46;
-            border: 1px solid rgba(6, 95, 70, 0.25);
-            padding: 0.35rem 1rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
+        .rajcpsc-photo-frame:hover,
+        .rajcpsc-video-frame:hover,
+        .gallery-card:hover {
+            transform: translateY(-4px);
+            border-color: #0d9488;
+        }
+
+        .rajcpsc-photo-frame img,
+        .rajcpsc-video-frame video {
+            display: block;
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        .rajcpsc-photo-caption {
+            padding: 0.65rem 1rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            margin-bottom: 0.6rem;
-        }
-
-        .location-header h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #0f766e;
-            margin-bottom: 0.35rem;
-        }
-
-        .location-header p {
-            color: #1e293b;
-            font-size: 0.98rem;
-            font-weight: 500;
+            color: #0f172a;
+            border-top: 1px solid rgba(15, 23, 42, 0.18);
         }
 
         .map-frame-wrap {
             border-radius: 16px;
             overflow: hidden;
             border: 1px solid rgba(15, 23, 42, 0.24);
-            background: transparent;
         }
 
         .map-frame-wrap iframe {
@@ -609,65 +556,10 @@
             margin-top: 1.25rem;
         }
 
-        /* Gallery Box */
-        .gallery-box {
-            background: transparent;
-            border: 1px solid rgba(15, 23, 42, 0.24);
-            border-radius: 20px;
-            padding: 2.5rem 2.25rem;
-        }
-
-        .gallery-header {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .gallery-badge {
-            display: inline-block;
-            background-color: rgba(209, 250, 229, 0.72);
-            color: #065f46;
-            border: 1px solid rgba(6, 95, 70, 0.25);
-            padding: 0.35rem 1rem;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            margin-bottom: 0.6rem;
-        }
-
-        .gallery-header h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #0f766e;
-            margin-bottom: 0.35rem;
-        }
-
-        .gallery-header p {
-            color: #1e293b;
-            font-size: 0.98rem;
-            font-weight: 500;
-        }
-
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 1.5rem;
-        }
-
-        .gallery-card {
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background: transparent;
-            border: 1px solid rgba(15, 23, 42, 0.22);
-            border-radius: 16px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .gallery-card:hover {
-            transform: translateY(-4px);
-            border-color: #0d9488;
         }
 
         .gallery-card img,
@@ -684,24 +576,9 @@
             font-size: 0.9rem;
             font-weight: 600;
             color: #0f172a;
-            text-align: center;
-            background: transparent;
             border-top: 1px solid rgba(15, 23, 42, 0.18);
         }
 
-        /* Make standalone photos/videos anywhere in the portfolio clickable */
-        section img:not(.rajcpsc-photo-frame img):not(.gallery-card img),
-        section video:not(.rajcpsc-video-frame video):not(.gallery-card video) {
-            cursor: pointer;
-            transition: transform 0.2s ease;
-        }
-
-        section img:not(.rajcpsc-photo-frame img):not(.gallery-card img):hover,
-        section video:not(.rajcpsc-video-frame video):not(.gallery-card video):hover {
-            transform: scale(1.01);
-        }
-
-        /* Lightbox Modal */
         .lightbox-modal {
             display: none;
             position: fixed;
@@ -746,7 +623,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.2s ease;
         }
 
         .lightbox-close:hover {
@@ -766,8 +642,6 @@
             display: block;
             max-width: 100%;
             max-height: 75vh;
-            width: auto;
-            height: auto;
             object-fit: contain;
         }
 
@@ -785,9 +659,7 @@
             border-top: 1px solid #bbf7d0;
         }
 
-        /* Contact Section */
         .contact-box {
-            background: transparent;
             border: 1px solid rgba(15, 23, 42, 0.24);
             padding: 2.5rem 2rem;
             border-radius: 16px;
@@ -803,7 +675,6 @@
         }
 
         .contact-item {
-            background: transparent;
             border: 1px solid rgba(15, 23, 42, 0.22);
             padding: 0.75rem 1.35rem;
             border-radius: 10px;
@@ -812,11 +683,9 @@
             text-decoration: none;
         }
 
-        /* Footer */
         footer {
             text-align: center;
             padding: 1.75rem;
-            background: transparent;
             border-top: 1px solid rgba(15, 23, 42, 0.18);
             color: #0f172a;
             font-weight: 500;
@@ -824,49 +693,27 @@
             margin-top: 2.5rem;
         }
 
-        /* Responsive Adjustments */
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.1rem;
-            }
-            .nav-links {
-                gap: 1rem;
-                font-size: 0.9rem;
-            }
-            .rajcpsc-box,
-            .location-box,
-            .gallery-box {
-                padding: 2rem 1.4rem;
-            }
-            .rajcpsc-media-grid {
-                grid-template-columns: 1fr;
-            }
-            .rajcpsc-photo-frame img,
-            .rajcpsc-video-frame video {
-                height: 240px;
-            }
-            .map-frame-wrap iframe {
-                height: 280px;
-            }
-            .gallery-card img,
-            .gallery-card video {
-                height: 200px;
-            }
+            .hero h1 { font-size: 2.1rem; }
+            .nav-links { gap: 1rem; font-size: 0.9rem; }
+            .rajcpsc-box, .location-box, .gallery-box { padding: 2rem 1.4rem; }
+            .rajcpsc-media-grid { grid-template-columns: 1fr; }
+            .rajcpsc-photo-frame img, .rajcpsc-video-frame video { height: 240px; }
+            .map-frame-wrap iframe { height: 280px; }
+            .gallery-card img, .gallery-card video { height: 200px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Right-to-Left Marquee Banner -->
     <div class="marquee-container">
         <div class="marquee-track">
-            <h3><span class="marquee-text">Assalamualaikum everyone. Welcome to my new portfolio.</span></h3>
-            <h3><span class="marquee-text">Assalamualaikum everyone. Welcome to my new portfolio.</span></h3>
-            <h3><span class="marquee-text">Assalamualaikum everyone. Welcome to my new portfolio.</span></h3>
+            <span class="marquee-text">Assalamualaikum everyone. Welcome to my new portfolio.</span>
+            <span class="marquee-text">Assalamualaikum everyone. Welcome to my new portfolio.</span>
+            <span class="marquee-text">Assalamualaikum everyone. Welcome to my new portfolio.</span>
         </div>
     </div>
 
-    <!-- Navigation -->
     <header>
         <nav>
             <a href="#" class="logo">Reduan Tasking</a>
@@ -881,7 +728,6 @@
         </nav>
     </header>
 
-    <!-- Hero Section -->
     <div class="hero">
         <div class="hero-card">
             <span class="hero-badge">Math &bull; IT &bull; Engineering</span>
@@ -897,39 +743,32 @@
         </div>
     </div>
 
-    <!-- About Me & Featured Skills Section -->
     <section id="about">
         <h2 class="section-title">About Me</h2>
         <p class="section-subtitle">My introduction and featured skills.</p>
 
         <div class="about-grid">
-            <!-- About Me Introduction Card -->
             <div class="glass-card">
                 <h3>Introduction</h3>
                 <p class="intro-text">
-                    <h4>I'm Reduan Ahammed,<br>
-                    a student of Rajshahi Cantonment Public School &amp; College.<br>
-                    Standard: Eleven Section: kadam Roll:034<br>
-                    I'm from Lalpur, Natore.<br>
-                    I'm addicted in math and IT and I have a great fascination to do something better for my country
-                    </h4>
+                    I'm Reduan Ahammed, a student of Rajshahi Cantonment Public School &amp; College.<br>
+                    Standard: Eleven &bull; Section: Kadam &bull; Roll: 034<br>
+                    I'm from Lalpur, Natore. I'm passionate about math and IT, and I have a strong desire to do something meaningful for my country.
                 </p>
             </div>
 
-            <!-- Featured Skills Box -->
             <div class="featured-skills-box">
                 <h3>Featured Skills</h3>
                 <ul class="featured-skills-list">
                     <li>Equation solving</li>
                     <li>IT engineering</li>
-                    <li>Analyse electronic equipments</li>
+                    <li>Analyse electronic equipment</li>
                     <li>Engineering drawing</li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <!-- Latest Projects Box -->
     <section id="latest-projects">
         <div class="latest-projects-box">
             <div class="latest-projects-header">
@@ -938,38 +777,33 @@
             </div>
 
             <div class="projects-grid">
-                <!-- Google -->
                 <a href="https://www.google.com" target="_blank" rel="noopener noreferrer" class="project-source-card">
                     <div class="project-source-title">&bull; Google</div>
                     <p>A well-known search engine</p>
                     <span class="open-link-hint">Open Google &rarr;</span>
                 </a>
 
-                <!-- Wikipedia -->
                 <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer" class="project-source-card">
-                    <div class="project-source-title">&bull; Wikipidia</div>
-                    <p>One of the best website for legal and scientific information</p>
-                    <span class="open-link-hint">Open Wikipidia &rarr;</span>
+                    <div class="project-source-title">&bull; Wikipedia</div>
+                    <p>One of the best websites for reference and scientific information</p>
+                    <span class="open-link-hint">Open Wikipedia &rarr;</span>
                 </a>
 
-                <!-- Bangladesh -->
                 <a href="https://en.wikipedia.org/wiki/Bangladesh" target="_blank" rel="noopener noreferrer" class="project-source-card">
                     <div class="project-source-title">&bull; Bangladesh</div>
                     <p>Our beautiful country</p>
                     <span class="open-link-hint">Open Bangladesh &rarr;</span>
                 </a>
 
-                <!-- Rajshahi -->
                 <a href="https://en.wikipedia.org/wiki/Rajshahi" target="_blank" rel="noopener noreferrer" class="project-source-card">
                     <div class="project-source-title">&bull; Rajshahi</div>
-                    <p>The most clean city of Bangladesh</p>
+                    <p>One of the cleanest cities of Bangladesh</p>
                     <span class="open-link-hint">Open Rajshahi &rarr;</span>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- RAJCPSC Box -->
     <section id="rajcpsc">
         <div class="rajcpsc-box">
             <div class="rajcpsc-header">
@@ -983,7 +817,7 @@
             </div>
 
             <p class="rajcpsc-text">
-                Rajshahi Cantonment Public School &amp; College is one of the most well-known educational institutions all over Bangladesh for its outstanding performance both in academic and co-curricular activities. Established in 2013, this institution has achieved extraordinary results to this day, and both the teachers and the students are very industrious and polite.
+                Rajshahi Cantonment Public School &amp; College is one of the most well-known educational institutions across Bangladesh for its strong academic and co-curricular achievements. Established in 2013, it continues to deliver notable results with dedicated teachers and students.
             </p>
 
             <div class="rajcpsc-links">
@@ -1002,7 +836,7 @@
                 </div>
                 <div class="rajcpsc-highlight-card">
                     <span class="rajcpsc-highlight-label">Present Principal</span>
-                    <span class="rajcpsc-highlight-value">Lft. Col. Nayeem Abdullah BPM G+</span>
+                    <span class="rajcpsc-highlight-value">Lt. Col. Nayeem Abdullah BPM G+</span>
                 </div>
                 <div class="rajcpsc-highlight-card">
                     <span class="rajcpsc-highlight-label">Vice Principal</span>
@@ -1016,18 +850,17 @@
                     <div class="rajcpsc-photo-caption">Rajshahi Cantonment Public School &amp; College (01/11/2024)</div>
                 </div>
 
-                <div class="rajcpsc-video-frame" role="button" tabindex="0" data-type="video" data-src="video_1.mp4" data-caption="RAJCPSC Inter-House Annual Sports Day 2025">
+                <div class="rajcpsc-video-frame" role="button" tabindex="0" data-type="video" data-src="video_1.mp4" data-caption="RAJCPSC Inter-House Annual Sports Day 2026">
                     <video preload="metadata" playsinline muted>
-                        <source src="8963-compressed.mp4" type="video/mp4">
+                        <source src="video_1.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
-                    <div class="rajcpsc-photo-caption">RAJCPSC Inter-House Annual Sports Day 2025 (Click to open)</div>
+                    <div class="rajcpsc-photo-caption">RAJCPSC Inter-House Annual Sports Day 2026 (Click to open)</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Live Location of RAJCPSC Box -->
     <section id="live-location">
         <div class="location-box">
             <div class="location-header">
@@ -1054,7 +887,6 @@
         </div>
     </section>
 
-    <!-- Gallery Box -->
     <section id="gallery">
         <div class="gallery-box">
             <div class="gallery-header">
@@ -1087,7 +919,6 @@
         </div>
     </section>
 
-    <!-- Lightbox Modal for Photos & Videos -->
     <div id="mediaLightbox" class="lightbox-modal" aria-hidden="true">
         <div class="lightbox-content" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
             <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
@@ -1096,7 +927,6 @@
         </div>
     </div>
 
-    <!-- Contact Section -->
     <section id="contact">
         <div class="contact-box">
             <h2 class="section-title">Contact</h2>
@@ -1105,13 +935,12 @@
             <div class="contact-info">
                 <div class="contact-item">🎓 Rajshahi Cantonment Public School &amp; College</div>
                 <div class="contact-item">📍 Lalpur, Natore</div>
-                <div class="contact-item">📞 01308921460</div> 
+                <div class="contact-item">📞 01308921460</div>
                 <a href="mailto:reduantasking082023@gmail.com" class="contact-item">✉️ reduantasking082023@gmail.com</a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <p>&copy; 2026 Reduan Tasking (Reduan Ahammed). All Rights Reserved.</p>
     </footer>
@@ -1202,12 +1031,8 @@
                 if (mediaEl.closest('#mediaLightbox')) return;
                 const parentTrigger = mediaEl.closest('[data-src]');
                 if (!parentTrigger) {
-                    if (!mediaEl.hasAttribute('tabindex')) {
-                        mediaEl.setAttribute('tabindex', '0');
-                    }
-                    if (!mediaEl.hasAttribute('role')) {
-                        mediaEl.setAttribute('role', 'button');
-                    }
+                    if (!mediaEl.hasAttribute('tabindex')) mediaEl.setAttribute('tabindex', '0');
+                    if (!mediaEl.hasAttribute('role')) mediaEl.setAttribute('role', 'button');
                     triggers.add(mediaEl);
                 }
             });
@@ -1216,18 +1041,14 @@
                 trigger.addEventListener('click', (event) => {
                     event.preventDefault();
                     const data = getMediaDataFromTrigger(trigger);
-                    if (data) {
-                        openMediaLightbox(data);
-                    }
+                    if (data) openMediaLightbox(data);
                 });
 
                 trigger.addEventListener('keydown', (event) => {
                     if (event.key === 'Enter' || event.key === ' ') {
                         event.preventDefault();
                         const data = getMediaDataFromTrigger(trigger);
-                        if (data) {
-                            openMediaLightbox(data);
-                        }
+                        if (data) openMediaLightbox(data);
                     }
                 });
             });
@@ -1235,18 +1056,13 @@
             closeBtn.addEventListener('click', closeLightbox);
 
             modal.addEventListener('click', (event) => {
-                if (event.target === modal) {
-                    closeLightbox();
-                }
+                if (event.target === modal) closeLightbox();
             });
 
             document.addEventListener('keydown', (event) => {
-                if (event.key === 'Escape' && modal.classList.contains('open')) {
-                    closeLightbox();
-                }
+                if (event.key === 'Escape' && modal.classList.contains('open')) closeLightbox();
             });
         })();
     </script>
-
 </body>
 </html>
