@@ -227,27 +227,48 @@
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 2rem;
             align-items: start;
+            padding-top: 2.75rem;
         }
 
         .glass-card {
+            position: relative;
             background: transparent;
             border: 1px solid rgba(15, 23, 42, 0.22);
             padding: 2rem;
             border-radius: 16px;
             display: flex;
             flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .intro-top-row {
+            width: 100%;
+            min-height: 95px;
+            display: flex;
             align-items: center;
-            text-align: center;
+            padding-right: 175px;
+            margin-bottom: 1rem;
+        }
+
+        .intro-top-row h3 {
+            font-size: 1.55rem;
+            color: #0f766e;
+            margin: 0;
         }
 
         .profile-circle-wrap {
-            width: 140px;
-            height: 140px;
+            position: absolute;
+            top: -45px;
+            right: -20px;
+            width: 175px;
+            height: 175px;
             border-radius: 50%;
             overflow: hidden;
-            border: 3px solid #0f766e;
-            margin-bottom: 1.25rem;
-            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+            border: 4px solid #0f766e;
+            background-color: #d8f3dc;
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.22);
+            z-index: 2;
         }
 
         .profile-circle-wrap img {
@@ -256,17 +277,11 @@
             object-fit: cover;
         }
 
-        .glass-card h3 {
-            font-size: 1.25rem;
-            color: #0f172a;
-            margin-bottom: 1rem;
-            width: 100%;
-        }
-
         .intro-text {
             color: #0f172a;
             font-size: 1rem;
             font-weight: 500;
+            width: 100%;
         }
 
         .featured-skills-box {
@@ -315,14 +330,22 @@
             border-radius: 20px;
             overflow: hidden;
             padding: 2.5rem 2rem;
-            background-image:
-                linear-gradient(rgba(7, 19, 36, 0.45), rgba(10, 29, 52, 0.55)),
-                url('1796726995361_2.jpg');
+            background-color: #071324;
+            border: 1px solid rgba(153, 246, 228, 0.55);
+            color: #f8fafc;
+            isolation: isolate;
+        }
+
+        .latest-projects-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('1796726995361.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            border: 1px solid rgba(153, 246, 228, 0.55);
-            color: #f8fafc;
+            opacity: 0.5;
+            z-index: -1;
         }
 
         .latest-projects-header {
@@ -351,6 +374,7 @@
         .project-source-card {
             display: block;
             text-decoration: none;
+            background: rgba(7, 19, 36, 0.45);
             border: 1px solid rgba(153, 246, 228, 0.55);
             border-radius: 14px;
             padding: 1.4rem;
@@ -717,6 +741,8 @@
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.1rem; }
             .nav-links { gap: 1rem; font-size: 0.9rem; }
+            .profile-circle-wrap { width: 135px; height: 135px; top: -35px; right: 12px; }
+            .intro-top-row { min-height: 75px; padding-right: 145px; }
             .rajcpsc-box, .location-box, .gallery-box { padding: 2rem 1.4rem; }
             .rajcpsc-media-grid { grid-template-columns: 1fr; }
             .rajcpsc-photo-frame img, .rajcpsc-video-frame video { height: 240px; }
@@ -773,12 +799,13 @@
                 <div class="profile-circle-wrap">
                     <img src="FB_IMG_1796814277650.jpg" alt="Reduan Ahammed">
                 </div>
-                <h2>Introduction</h2>
+                <div class="intro-top-row">
+                    <h3>Introduction</h3>
+                </div>
                 <p class="intro-text">
-                    <h3>I'm Reduan Ahammed, a student of Rajshahi Cantonment Public School &amp; College.<br>
+                    I'm Reduan Ahammed, a student of Rajshahi Cantonment Public School &amp; College.<br>
                     Standard: Eleven &bull; Section: Kadam &bull; Roll: 034<br>
                     I'm from Lalpur, Natore. I'm passionate about math and IT, and I have a strong desire to do something meaningful for my country.
-                </h3>
                 </p>
             </div>
 
