@@ -407,6 +407,24 @@
             color: #5eead4;
         }
 
+        .rajcpsc-box {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .rajcpsc-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: url('Rajcpsc_logo.jpg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.4;
+            z-index: -1;
+        }
+
         .rajcpsc-box,
         .location-box,
         .gallery-box {
