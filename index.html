@@ -582,6 +582,7 @@
         }
 
         .rajcpsc-photo-frame img,
+        .rajcpsc-video-frame img,
         .rajcpsc-video-frame video {
             display: block;
             width: 100%;
@@ -712,6 +713,14 @@
             width: 100%;
         }
 
+        .lightbox-media-wrap iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            max-height: 75vh;
+            border: 0;
+        }
+
         .lightbox-caption {
             padding: 1rem 1.25rem;
             background: #f0fdf4;
@@ -763,7 +772,7 @@
             .intro-top-row { min-height: 75px; padding-right: 145px; }
             .rajcpsc-box, .location-box, .gallery-box { padding: 2rem 1.4rem; }
             .rajcpsc-media-grid { grid-template-columns: 1fr; }
-            .rajcpsc-photo-frame img, .rajcpsc-video-frame video { height: 240px; }
+            .rajcpsc-photo-frame img, .rajcpsc-video-frame img, .rajcpsc-video-frame video { height: 240px; }
             .map-frame-wrap iframe { height: 280px; }
             .gallery-card img, .gallery-card video { height: 200px; }
         }
@@ -920,12 +929,9 @@
                     <div class="rajcpsc-photo-caption">Rajshahi Cantonment Public School &amp; College (01/11/2024)</div>
                 </div>
 
-                <div class="rajcpsc-video-frame" role="button" tabindex="0" data-type="video" data-src="https://youtu.be/lkC1ZjVaj_8?si=4OF5fVX0xsOS8qZP" data-caption="RAJCPSC Inter-House Annual Sports Day 2026">
-                    <video preload="metadata" playsinline muted>
-                        <source src="https://youtu.be/lkC1ZjVaj_8?si=4OF5fVX0xsOS8qZP" type="video/mp4">
-                        
-                    </video>
-                    <div class="rajcpsc-photo-caption">RAJCPSC Inter-House Annual Sports Day 2026 (Click to open)</div>
+                <div class="rajcpsc-video-frame" role="button" tabindex="0" data-type="youtube" data-youtube-id="lkC1ZjVaj_8" data-src="https://youtu.be/lkC1ZjVaj_8?si=4OF5fVX0xsOS8qZP" data-caption="RAJCPSC Inter-House Annual Sports Day 2026">
+                    <img src="https://img.youtube.com/vi/lkC1ZjVaj_8/hqdefault.jpg" alt="RAJCPSC Inter-House Annual Sports Day 2026 video thumbnail">
+                    <div class="rajcpsc-photo-caption">RAJCPSC Inter-House Annual Sports Day 2026</div>
                 </div>
             </div>
         </div>
@@ -1042,11 +1048,25 @@
             const captionEl = document.getElementById('lightboxCaption');
             const closeBtn = document.getElementById('lightboxClose');
 
-            function openMediaLightbox({ type, src, caption }) {
-                if (!src) return;
+            function extractYouTubeId(url) {
+                if (!url) return null;
+                const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|shorts\/|watch\?v=))([A-Za-z0-9_-]{11})/);
+                return match ? match[1] : null;
+            }
+
+            function openMediaLightbox({ type, src, youtubeId, caption }) {
+                const resolvedYouTubeId = youtubeId || extractYouTubeId(src);
+                if (!src && !resolvedYouTubeId) return;
                 mediaWrap.innerHTML = '';
 
-                if (type === 'video') {
+                if (type === 'youtube' || resolvedYouTubeId) {
+                    const iframe = document.createElement('iframe');
+                    iframe.src = `https://www.youtube-nocookie.com/embed/${resolvedYouTubeId}?autoplay=1&rel=0`;
+                    iframe.title = caption || 'YouTube video preview';
+                    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                    iframe.allowFullscreen = true;
+                    mediaWrap.appendChild(iframe);
+                } else if (type === 'video') {
                     const video = document.createElement('video');
                     video.src = src;
                     video.controls = true;
@@ -1081,12 +1101,14 @@
             function getMediaDataFromTrigger(trigger) {
                 const explicitType = trigger.getAttribute('data-type');
                 const explicitSrc = trigger.getAttribute('data-src');
+                const explicitYouTubeId = trigger.getAttribute('data-youtube-id');
                 const explicitCaption = trigger.getAttribute('data-caption');
 
-                if (explicitSrc) {
+                if (explicitSrc || explicitYouTubeId) {
                     return {
-                        type: explicitType || (explicitSrc.match(/\.(mp4|webm|ogg)$/i) ? 'video' : 'image'),
+                        type: explicitType || (explicitSrc && explicitSrc.match(/\.(mp4|webm|ogg)$/i) ? 'video' : 'image'),
                         src: explicitSrc,
+                        youtubeId: explicitYouTubeId,
                         caption: explicitCaption || trigger.innerText.trim()
                     };
                 }
